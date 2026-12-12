@@ -1,0 +1,18 @@
+﻿cmake_minimum_required(VERSION 3.25)
+project(SD_Legacy_Host VERSION 1.0.0)
+set(CMAKE_CXX_STANDARD 17)
+set(CMAKE_CXX_STANDARD_REQUIRED ON)
+
+include(FetchContent)
+set(SD_JUCE_DIR "D:/Plugins/build/juce-src" CACHE PATH "Local JUCE source folder")
+if(EXISTS "${SD_JUCE_DIR}/CMakeLists.txt" AND EXISTS "${SD_JUCE_DIR}/modules")
+    set(FETCHCONTENT_SOURCE_DIR_JUCE "${SD_JUCE_DIR}" CACHE PATH "" FORCE)
+endif()
+FetchContent_Declare(JUCE GIT_REPOSITORY https://github.com/juce-framework/JUCE.git GIT_TAG 9.0.4 GIT_SHALLOW TRUE)
+FetchContent_MakeAvailable(JUCE)
+
+juce_add_gui_app(SD_Legacy_Host COMPANY_NAME "Salih Dilovan Audio" PRODUCT_NAME "SD_Legacy_Host")
+set_target_properties(SD_Legacy_Host PROPERTIES OUTPUT_NAME "SD_Legacy_Host" RUNTIME_OUTPUT_DIRECTORY "${CMAKE_BINARY_DIR}/HostBin/$<CONFIG>")
+juce_generate_juce_header(SD_Legacy_Host)
+target_sources(SD_Legacy_Host PRIVATE Source/Main.cpp)
+target_link_libraries(SD_Legacy_Host PRIVATE juce::juce_gui_basics juce::juce_audio_utils winmm avrt)

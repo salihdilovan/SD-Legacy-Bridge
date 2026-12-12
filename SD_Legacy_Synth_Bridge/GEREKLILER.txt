@@ -1,0 +1,9 @@
+GEREKLILER
+- Windows 10/11 x64
+- Visual Studio 2022 Build Tools (MSVC v143, C++ masaustu)
+- CMake 3.25+
+- Git
+- JUCE 9.0.4 (D:\Plugins\build\juce-src varsa oradan, yoksa otomatik indirilir)
+
+KURULUM: 1_KUR_GEREKENLER.bat
+DERLEME: 2_DERLE.bat  (cikti: Cikti klasoru)
